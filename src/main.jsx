@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import memories from './memories'
 import './style.css'
 
-const questions = ['Now do you love me?', 'Are you really sure?', 'Not even a little?', 'Think again, please?']
+const questions = ['Paapa, kocham kudha nek nen ante istam ledha?', 'Are you really sure?', 'Not even a little?', 'Think again, please?']
 
 function App() {
   const dialog = useRef(null)
