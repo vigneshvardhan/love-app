@@ -12,5 +12,5 @@ export default [
   ["🍛", "MGBS daggara Tulips lo special biryani. Biryani special, pakkana nuvvu inka special.", "Yummy"],
   ["🥻", "Night out chesi, oka saree kosam Koti motham vethikina mana adventure!", "Dorikindha?"],
   ["🍪", "Karachi Bakery kosam mana long walks. Biscuits oka saaku, neetho nadavadame asalu reason.", "Malli veldam"],
-  ["🗺️", "Baane explore chesam akka… “explore” 😉", "Chee po"],
+  ["🗺️", "Baane explore chesam akka… “explore” 😉\n\nCongratulations, Happy New Year! Your friendship subscription has been automatically renewed for 2027. No refunds, no cancellations, you’re stuck with me forever. Hoping to celebrate next New Year either in New Zealand or Ireland. New Zealand aythe manam world to first welcome chestham 2028!", "Chee po"],
 ]
