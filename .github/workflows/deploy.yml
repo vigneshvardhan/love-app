@@ -1,0 +1,52 @@
+name: Deploy protected Vercel preview
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: love-app-preview
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Deploy to staging and wait for build
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, time, urllib.request
+          token = os.environ.get('VERCEL_TOKEN')
+          if not token:
+              raise SystemExit('Add VERCEL_TOKEN to repository Actions secrets and rerun.')
+          def api(path, body=None):
+              url = 'https://api.vercel.com/v13/deployments' + path + '?teamId=team_C06e6xM2trD8A4DO7wwn7lKA'
+              req = urllib.request.Request(url, json.dumps(body).encode() if body else None,
+                  {'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json'})
+              with urllib.request.urlopen(req, timeout=60) as response:
+                  return json.load(response)
+          paths = [pathlib.Path(f) for f in ['index.html','package.json','vite.config.js','package-lock.json']]
+          for folder in ['src','public']:
+              paths.extend(pathlib.Path(folder).rglob('*'))
+          import base64
+          files = [{'file': str(p), 'encoding': 'base64', 'data': base64.b64encode(p.read_bytes()).decode()}
+                   for p in paths if p.is_file() and not p.is_symlink()]
+          deployment = api('', {'name':'love-app','project':'prj_UcCZpfWQIhblDxIsZcyUm0W0FglP',
+              'target':'staging','files':files,'projectSettings':{'framework':'vite'},
+              'meta':{'sourceCommit':os.environ['GITHUB_SHA']}})
+          for _ in range(120):
+              result = api('/' + deployment['id'])
+              if result['readyState'] == 'READY':
+                  print('https://' + result['url'])
+                  break
+              if result['readyState'] in ('ERROR','CANCELED'):
+                  raise SystemExit(result['readyState'])
+              time.sleep(5)
+          else:
+              raise SystemExit('Build timed out')
+          PY
