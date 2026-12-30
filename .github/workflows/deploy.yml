@@ -9,7 +9,13 @@ concurrency:
   group: love-app-preview
   cancel-in-progress: true
 jobs:
+  credentials-check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "VERCEL_TOKEN is not configured. Configure it in GitHub Actions secrets to enable CI deployment."
+        if: ${{ secrets.VERCEL_TOKEN == '' }}
   deploy:
+    if: ${{ secrets.VERCEL_TOKEN != '' }}
     runs-on: ubuntu-latest
     environment: production
     steps:
