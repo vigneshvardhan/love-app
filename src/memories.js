@@ -1,0 +1,16 @@
+export default [
+  ["💞", "Darling, enti idi antha? Families involve avvaka mundhu manam entha happy ga undevallamo gurthundha? Aa navvulu nenu inka marchipoledu.", "Gurthundi"],
+  ["🛒", "Arey yaar, first time DMart lo kalisina roju gurthundha? Aa roju anipinchindi, prapancham lone andamaina ammayiki nenu husband avthanu ani.", "Aww"],
+  ["🤝", "First time touch chesina roju, intiki velli nuvvu cheppav: “Evaru touch chesina nachadu, kani nee daggara comfortable ga undi.” Aa nammakam naaku chala pedda gift.", "Avunu"],
+  ["🚆", "Arey, mana love ki trains entha help chesayo! Chennai nundi Hyd varaku, nee daari lo thoduga nenu undagaliga.", "Mana trains"],
+  ["🚉", "Mana first train journey, ninnu Hyd lo drop cheyadaniki vachina aa roju. Prayanam aipoyindi, kani aa fun inka gurthundi.", "Super fun"],
+  ["🎨", "Nee sketches, nee interest chusi “ee ammayi pedda artist avthundi” anukunna.", "Hehe"],
+  ["🍦", "Nuvvu naaku first time order chesina Magnum pistachio ice cream. Ice cream aipoyindi, wrapper inka naa daggare undi.", "Nijama?"],
+  ["😤", "June lo nenu Hyd raaledani entha godava chesavo! Aa kopam venaka nannu entha miss ayyavo kada.", "Chesta mari"],
+  ["🏍️", "Mana first day out, naa worst bike seat meeda Hyd motham thirigam. Seat worst, kani roju best. I will always cherish it.", "Aa seat!"],
+  ["🌃", "Naa first salary night out. “Bike meeda romance ela marchipothav ra?” DLF, Charminar, Tank Bund, Secunderabad station, aa raathri motham manade.", "Marchiponu"],
+  ["🍛", "MGBS daggara Tulips lo special biryani. Biryani special, pakkana nuvvu inka special.", "Yummy"],
+  ["🥻", "Night out chesi, oka saree kosam Koti motham vethikina mana adventure!", "Dorikindha?"],
+  ["🍪", "Karachi Bakery kosam mana long walks. Biscuits oka saaku, neetho nadavadame asalu reason.", "Malli veldam"],
+  ["🗺️", "Baane explore chesam akka… “explore” 😉", "Chee po"],
+]
