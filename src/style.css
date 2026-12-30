@@ -2,10 +2,10 @@
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#2b0b1e;--ink:#ffe3ec;--card:#47162f;--hot:#ff6b9a;--on:#2b0b1e}}
 :root[data-theme=dark]{color-scheme:dark;--bg:#2b0b1e;--ink:#ffe3ec;--card:#47162f;--hot:#ff6b9a;--on:#2b0b1e}
 html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font-family:Fraunces,Georgia,serif;display:grid;place-items:center;text-align:center;overflow:auto}
-main{padding:24px}
+body{background:var(--bg);color:var(--ink);font-family:Fraunces,Georgia,serif;display:grid;place-items:center;text-align:center;overflow:auto;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box}
+main{width:min(100%,520px);box-sizing:border-box;padding:clamp(20px,6vw,40px)}
 #face{font-size:88px;animation:beat 1.4s infinite}
-h1{font-size:2.3rem;margin:16px 0 32px}
+h1{font-size:clamp(1.8rem,8vw,2.3rem);line-height:1.15;margin:16px auto 32px;max-width:18ch;overflow-wrap:anywhere}
 button{font:600 1.1rem Fraunces,Georgia,serif;border:2px solid var(--hot);border-radius:40px;padding:12px 28px;margin:8px;cursor:pointer;background:transparent;color:var(--ink);transition:.4s}
 #yes,#close{background:var(--hot);color:var(--on)}
 #pop{border:0;padding:0;background:transparent;color:inherit;overflow:visible;text-align:center}
